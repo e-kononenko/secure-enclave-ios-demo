@@ -1,3 +1,4 @@
+import ConfirmationKit
 import SwiftUI
 
 struct ConfirmationView: View {
@@ -59,9 +60,11 @@ struct ConfirmationView: View {
 
     private var controls: some View {
         VStack(spacing: 16) {
-            Text("Placeholder, no real signing yet")
+            #if targetEnvironment(simulator)
+            Text("Software key, no Face ID")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+            #endif
 
             mainButton
                 .buttonStyle(.borderedProminent)
