@@ -3,9 +3,7 @@
 import CryptoKit
 import Foundation
 
-/// A key in the app's memory, for the simulator and for tests.
-///
-/// It is less secure than a Secure Enclave key, so it doesn't exist in iPhone builds.
+// For simulator. Less secure than a Secure Enclave key
 public struct SoftwareSigningKey: SigningKey {
     private let privateKey = P256.Signing.PrivateKey()
 
