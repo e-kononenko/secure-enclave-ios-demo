@@ -41,7 +41,7 @@
       "build-settings": {
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "1",
-        "DEVELOPMENT_TEAM": "TN7Q644463",
+        "DEVELOPMENT_TEAM": "574HF2YH5T",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_KEY_NSFaceIDUsageDescription": "Face ID confirms that it is you before the app signs an action.",
