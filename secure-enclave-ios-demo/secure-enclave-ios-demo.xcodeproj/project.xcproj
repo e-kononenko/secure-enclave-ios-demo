@@ -10,6 +10,12 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "local",
+      "path": "ConfirmationKit",
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "secure-enclave-ios-demo", "target-membership": [ "secure-enclave-ios-demo" ] },
     {
@@ -20,22 +26,22 @@
       ],
     },
   ],
-  "packages": [
-    { "kind": "local", "path": "ConfirmationKit" },
-  ],
   "targets": [
     {
       "name": "secure-enclave-ios-demo",
       "id": "000000000000000100000000",
       "product": "Products/secure-enclave-ios-demo.app",
       "product-type": "application",
-      "package-product-members": [
-        { "product-name": "ConfirmationKit", "build-phase": { "build-phase": "frameworks" } },
-      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "product-name": "ConfirmationKit",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "CODE_SIGN_STYLE": "Automatic",
@@ -53,6 +59,7 @@
         "INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]": "UIStatusBarStyleDefault",
         "INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]": "UIStatusBarStyleDefault",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "INFOPLIST_KEY_UIUserInterfaceStyle": "Light",
         "LD_RUNPATH_SEARCH_PATHS": "@executable_path/Frameworks",
         "MARKETING_VERSION": "1.0",
         "PRODUCT_BUNDLE_IDENTIFIER": "devplaceholder.$(PROJECT_UNIQUE_VALUE:identifier).$(PRODUCT_NAME:rfc1034identifier)",
@@ -67,7 +74,7 @@
         "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
-        "SWIFT_VERSION": "5.0",
+        "SWIFT_VERSION": "6.0",
         "TARGETED_DEVICE_FAMILY": "1",
       },
     },
