@@ -11,12 +11,12 @@ public struct SoftwareSigningKey: SigningKey {
 
     public init() {}
 
-    public var publicKey: P256.Signing.PublicKey {
-        privateKey.publicKey
+    public var publicKey: Data {
+        privateKey.publicKey.x963Representation
     }
 
-    public func signature(for data: Data) async throws -> P256.Signing.ECDSASignature {
-        try privateKey.signature(for: data)
+    public func signature(for data: Data) async throws -> Data {
+        try privateKey.signature(for: data).derRepresentation
     }
 }
 
