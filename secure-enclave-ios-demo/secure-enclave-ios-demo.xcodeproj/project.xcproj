@@ -10,13 +10,8 @@
       "Base",
     ],
   },
-  "packages": [
-    {
-      "kind": "local",
-      "path": "ConfirmationKit",
-    },
-  ],
   "files": [
+    { "path": "ConfirmationKit" },
     { "kind": "folder", "path": "secure-enclave-ios-demo", "target-membership": [ "secure-enclave-ios-demo" ] },
     {
       "kind": "group",
