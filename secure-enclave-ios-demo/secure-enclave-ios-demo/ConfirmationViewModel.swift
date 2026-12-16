@@ -1,3 +1,4 @@
+import ConfirmationKit
 import Observation
 
 @Observable
@@ -13,13 +14,16 @@ final class ConfirmationViewModel {
     let action: ConfirmationAction
     private(set) var phase: Phase
     private(set) var failure: ConfirmationFailure?
+    private let service: any ConfirmationService
 
     init(
         action: ConfirmationAction = .sample,
+        service: any ConfirmationService = DefaultConfirmationService(),
         phase: Phase = .notRegistered,
         failure: ConfirmationFailure? = nil
     ) {
         self.action = action
+        self.service = service
         self.phase = phase
         self.failure = failure
     }
@@ -28,26 +32,32 @@ final class ConfirmationViewModel {
         guard phase == .notRegistered else { return }
         failure = nil
         phase = .registering
-        await simulateWork()
-        phase = .ready
+        do throws(ConfirmationFailure) {
+            try await service.register()
+            phase = .ready
+        } catch {
+            failure = error
+            phase = .notRegistered
+        }
     }
 
     func confirm() async {
         guard phase == .ready || phase == .confirmed else { return }
         failure = nil
         phase = .confirming
-        await simulateWork()
-        phase = .confirmed
+        do throws(ConfirmationFailure) {
+            try await service.confirm(action)
+            phase = .confirmed
+        } catch {
+            failure = error
+            phase = .ready
+        }
     }
 
     func reset() {
         guard phase == .ready || phase == .confirmed else { return }
+        service.reset()
         failure = nil
         phase = .notRegistered
-    }
-
-    /// Placeholder until the key and the server exist.
-    private func simulateWork() async {
-        try? await Task.sleep(for: .seconds(1))
     }
 }
