@@ -19,6 +19,7 @@ public struct SecureEnclaveSigningKey: SigningKey {
 
     // Blocks its thread while Face ID or the passcode prompt is on screen, so it must not run on the main actor.
     public func signature(for data: Data) async throws -> Data {
+    @concurrent public func signature(for data: Data) async throws -> Data {
         try privateKey.signature(for: data).derRepresentation
     }
 
