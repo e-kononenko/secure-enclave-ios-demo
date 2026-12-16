@@ -17,7 +17,7 @@ public struct SecureEnclaveSigningKey: SigningKey {
         privateKey.publicKey.x963Representation
     }
 
-    // Blocks its thread while Face ID is on screen, so it must not run on the main actor.
+    // Blocks its thread while Face ID or the passcode prompt is on screen, so it must not run on the main actor.
     public func signature(for data: Data) async throws -> Data {
         try privateKey.signature(for: data).derRepresentation
     }
@@ -26,10 +26,10 @@ public struct SecureEnclaveSigningKey: SigningKey {
         var error: Unmanaged<CFError>?
         guard let accessControl = SecAccessControlCreateWithFlags(
             nil,
-            // Only on this device, while it is unlocked and has a passcode.
+            // Only on this device, while it is unlocked and has a passcode
             kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
-            // Signing needs Face ID. The key stops working if the saved faces change.
-            [.privateKeyUsage, .biometryCurrentSet],
+            // Face ID, Touch ID or passcode
+            [.privateKeyUsage, .userPresence],
             &error
         ) else {
             // The function always sets the error when it returns nil.

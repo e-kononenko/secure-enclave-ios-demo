@@ -9,6 +9,6 @@ public protocol SigningKey: Sendable {
 
     /// Returns the signature in DER format.
     ///
-    /// Asynchronous, because the user may have to pass Face ID first.
+    /// Asynchronous, because the user may have to pass Face ID, Touch ID or enter the passcode first.
     func signature(for data: Data) async throws -> Data
 }

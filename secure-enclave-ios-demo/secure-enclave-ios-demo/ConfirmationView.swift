@@ -61,7 +61,7 @@ struct ConfirmationView: View {
     private var controls: some View {
         VStack(spacing: 16) {
             #if targetEnvironment(simulator)
-            Text("Software key, no Face ID")
+            Text("Software key, no Face ID or passcode")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             #endif
@@ -93,7 +93,7 @@ struct ConfirmationView: View {
             Button {
                 Task { await viewModel.confirm() }
             } label: {
-                Label("Confirm with Face ID", systemImage: "faceid")
+                Text("Confirm")
                     .frame(maxWidth: .infinity)
             }
             .disabled(viewModel.phase == .confirming)
@@ -125,12 +125,8 @@ struct ConfirmationView: View {
     ConfirmationView(viewModel: ConfirmationViewModel(phase: .ready, failure: .cancelled))
 }
 
-#Preview("Locked out") {
-    ConfirmationView(viewModel: ConfirmationViewModel(phase: .ready, failure: .lockedOut))
-}
-
-#Preview("Face ID not set up") {
-    ConfirmationView(viewModel: ConfirmationViewModel(phase: .ready, failure: .faceIDNotSetUp))
+#Preview("Passcode not set") {
+    ConfirmationView(viewModel: ConfirmationViewModel(phase: .notRegistered, failure: .passcodeNotSet))
 }
 
 #Preview("Rejected by server") {
