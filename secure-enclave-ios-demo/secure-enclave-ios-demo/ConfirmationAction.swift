@@ -1,9 +1,4 @@
-/// What the user confirms, for example an appointment.
-struct ConfirmationAction {
-    let id: String
-    let title: String
-    let details: String
-}
+import ConfirmationKit
 
 extension ConfirmationAction {
     static let sample = ConfirmationAction(
