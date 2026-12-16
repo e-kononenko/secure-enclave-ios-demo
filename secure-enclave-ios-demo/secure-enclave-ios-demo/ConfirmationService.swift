@@ -45,8 +45,7 @@ final class DefaultConfirmationService: ConfirmationService {
         #if targetEnvironment(simulator)
         SoftwareSigningKey()
         #else
-        // The Secure Enclave key comes in the next step.
-        throw ConfirmationFailure.unknown
+        try SecureEnclaveSigningKey()
         #endif
     }
 }
